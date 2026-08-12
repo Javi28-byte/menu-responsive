@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Solutions - Empresa Tecnológica</title>
+<style>
+/* ==========================================================================
+1. RESET BÁSICO Y VARIABLES DE COLOR
+========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img { max-width: 100%; height: auto; display: block; }
+
+:root {
+  --color-navy: #0B192C;        /* Azul Navy Principal */
+  --color-navy-light: #1E3E62;  /* Azul Navy Secundario */
+  --color-accent: #38BDF8;      /* Azul Acento / Highlights */
+  --color-text: #1E293B;        /* Texto Gris Oscuro */
+  --color-text-muted: #64748B;  /* Texto Secundario */
+  --color-bg-light: #F8FAFC;    /* Fondo Neutro Claro */
+  --color-white: #FFFFFF;
+  --border-color: #E2E8F0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg-light);
+  line-height: 1.6;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==========================================================================
+2. CABECERA Y NAVEGACIÓN RESPONSIVE
+========================================================================== */
+.cabecera {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(11, 25, 44, 0.05);
+}
+
+.cabecera-interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  position: relative;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.logo span { color: var(--color-navy-light); }
+
+/* Checkbox principal para el menú hamburguesa */
+.toggle-menu-input { display: none; }
+
+/* Botón Hamburguesa */
+.hamburguesa {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  cursor: pointer;
+  z-index: 102;
+  position: relative;
+}
+
+.hamburguesa span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-navy);
+  border-radius: 3px;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+  transform-origin: center; /* Garantiza la rotación sobre el centro exacto */
+}
+
+/* ==========================================================================
+3. ANIMACIÓN CORREGIDA A "X" PERFECTA
+========================================================================== */
+.toggle-menu-input:checked ~ .hamburguesa span:nth-child(1) {
+  transform: translateY(8.5px) rotate(45deg);
+  background-color: #f43f5e;
+}
+
+.toggle-menu-input:checked ~ .hamburguesa span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.toggle-menu-input:checked ~ .hamburguesa span:nth-child(3) {
+  transform: translateY(-8.5px) rotate(-45deg);
+  background-color: #f43f5e;
+}
+
+/* Menú desplegable en Móvil */
+.nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-navy);
+  flex-direction: column;
+  padding: 1rem 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  z-index: 101;
+}
+
+.toggle-menu-input:checked ~ .nav { display: flex; }
+
+.nav-list { list-style: none; display: flex; flex-direction: column; }
+.nav-item { position: relative; }
+
+.nav-link {
+  display: block;
+  padding: 0.85rem 1.5rem;
+  color: #E2E8F0;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+  background-color: var(--color-navy-light);
+  color: var(--color-accent);
+}
+
+/* Submenú en Móvil */
+.has-submenu > input[type="checkbox"] { display: none; }
+
+.submenu-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.submenu-btn::after {
+  content: "▾";
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.submenu {
+  display: none;
+  background-color: #060e1a;
+  list-style: none;
+}
+
+.submenu .nav-link { padding-left: 2.5rem; font-size: 0.9rem; }
+
+/* Despliegue en móvil por click */
+.has-submenu > input[type="checkbox"]:checked ~ .submenu { display: block; }
+.has-submenu > input[type="checkbox"]:checked + .submenu-btn::after { transform: rotate(180deg); }
+
+/* ==========================================================================
+4. VISTA ESCRITORIO (MEDIA QUERIES ≥ 768px) - CORRECCIÓN DE BUG DE RESIZE
+========================================================================== */
+@media (min-width: 768px) {
+  .hamburguesa { display: none; }
+
+  .nav {
+    display: flex !important;
+    position: static;
+    background-color: transparent;
+    box-shadow: none;
+    width: auto;
+    padding: 0;
+  }
+
+  .nav-list { flex-direction: row; align-items: center; gap: 0.5rem; }
+
+  .nav-link {
+    color: var(--color-navy);
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
+  }
+
+  .nav-link:hover {
+    background-color: var(--color-bg-light);
+    color: var(--color-navy-light);
+  }
+
+  /* Desactivar click en escritorio para evitar saltos de layout */
+  .submenu-btn { cursor: default; }
+
+  /* Submenú Flotante con Posicionamiento Absoluto Limpio */
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background-color: var(--color-navy);
+    border-radius: 6px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    padding: 0.5rem 0;
+    z-index: 200;
+  }
+
+  /* El submenú se muestra ÚNICAMENTE por hover sobre el ítem padre */
+  .has-submenu:hover > .submenu {
+    display: block !important;
+  }
+
+  /* Si el checkbox estaba activado en móvil, en escritorio se ignora */
+  .has-submenu > input[type="checkbox"]:not(:checked) ~ .submenu {
+    display: none;
+  }
+
+  .submenu .nav-link { 
+    color: #E2E8F0; 
+    padding: 0.6rem 1.25rem; 
+  }
+
+  .submenu .nav-link:hover {
+    background-color: var(--color-navy-light);
+    color: var(--color-accent);
+  }
+}
+
+/* ==========================================================================
+5. SECCIONES DE CONTENIDO
+========================================================================== */
+.hero {
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+  color: var(--color-white);
+  text-align: center;
+  padding: clamp(3rem, 8vw, 5.5rem) 1rem;
+}
+
+.hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; margin-bottom: 1rem; }
+.hero p { font-size: 1.1rem; color: #94a3b8; max-width: 650px; margin: 0 auto 2rem; }
+
+.btn-hero {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: var(--color-navy);
+  padding: 0.85rem 2rem;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-hero:hover { transform: translateY(-2px); background-color: #7dd3fc; }
+
+.seccion { padding: 4rem 0; }
+.seccion-titulo { text-align: center; margin-bottom: 3rem; }
+.seccion-titulo h2 { font-size: 2rem; color: var(--color-navy); margin-bottom: 0.5rem; }
+.seccion-titulo p { color: var(--color-text-muted); }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+.tarjeta {
+  background: var(--color-white);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.75rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.tarjeta:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.06); }
+.tarjeta-icono { font-size: 1.8rem; margin-bottom: 0.75rem; color: var(--color-navy-light); }
+.tarjeta h3 { font-size: 1.25rem; color: var(--color-navy); margin-bottom: 0.5rem; }
+.tarjeta p { color: var(--color-text-muted); font-size: 0.95rem; }
+
+.pie {
+  background-color: var(--color-navy);
+  color: #94a3b8;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--color-navy-light);
+}
+
+.pie a { color: var(--color-accent); text-decoration: none; }
+.pie a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- CABECERA Y NAVEGACIÓN -->
+<header class="cabecera">
+  <div class="contenedor cabecera-interior">
+    <a href="#" class="logo">Apex<span>Solutions</span></a>
+
+    <input type="checkbox" id="toggle-menu" class="toggle-menu-input">
+    <label for="toggle-menu" class="hamburguesa" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="nav">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#" class="nav-link">Inicio</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Nosotros</a></li>
+        <li class="nav-item has-submenu">
+          <input type="checkbox" id="toggle-sub">
+          <label for="toggle-sub" class="nav-link submenu-btn">Servicios</label>
+          <ul class="submenu">
+            <li><a href="#" class="nav-link">Diseño UI/UX</a></li>
+            <li><a href="#" class="nav-link">Desarrollo Web</a></li>
+            <li><a href="#" class="nav-link">Consultoría Cloud</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="#" class="nav-link">Productos</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Blog</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="contenedor">
+    <h1>Soluciones Digitales de Alto Rendimiento</h1>
+    <p>Diseño responsive avanzado, arquitectura web moderna y experiencia de usuario optimizada en CSS puro.</p>
+    <a href="#" class="btn-hero">Explorar Servicios</a>
+  </div>
+</section>
+
+<!-- SECCIÓN DE SERVICIOS -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="seccion-titulo">
+      <h2>Nuestros Servicios Empresariales</h2>
+      <p>Tecnología de vanguardia para escalar su negocio</p>
+    </div>
+    <div class="grid">
+      <article class="tarjeta">
+        <div class="tarjeta-icono">🎨</div>
+        <h3>Diseño UI/UX</h3>
+        <p>Interfaces intuitivas centrándonos en la conversión y satisfacción del cliente.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta-icono">⚡</div>
+        <h3>Rendimiento Web</h3>
+        <p>Optimización de código para tiempos de carga ultrarrápidos.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta-icono">📱</div>
+        <h3>Mobile First</h3>
+        <p>Enfoque nativo responsivo adaptado a todos los dispositivos móviles.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta-icono">🔒</div>
+        <h3>Ciberseguridad</h3>
+        <p>Protocolos estrictos de cifrado y protección de datos integrados.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta-icono">♿</div>
+        <h3>Accesibilidad</h3>
+        <p>Sitios totalmente usables cumpliendo pautas de accesibilidad WCAG.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta-icono">🔍</div>
+        <h3>SEO Técnico</h3>
+        <p>Indexación óptima y marcado semántico para posicionamiento web.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PIE DE PÁGINA -->
+<footer class="pie">
+  <div class="contenedor">
+    <p>© 2026 Apex Solutions. Todos los derechos reservados. | <a href="#">Política de Privacidad</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
+
